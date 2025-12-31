@@ -7,10 +7,10 @@ data class Player(
     val position: PlayerPosition,
 )
 
-enum class PlayerPosition {
-    SETTER,
-    OUTSIDE_HITTER,
-    OPPOSITE,
-    MIDDLE_BLOCKER,
-    LIBERO
+enum class PlayerPosition(val presentation: String,) {
+    SETTER("Levantador(a)"),
+    OUTSIDE_HITTER("Ponteiro(a)"),
+    OPPOSITE("Oposto(a)"),
+    MIDDLE_BLOCKER("Central"),
+    LIBERO("Líbero")
 }
