@@ -16,6 +16,6 @@ data class MatchAction(
     val id: String,
     val player: Player,
     val matchId: String,
-    val action: Action,
+    val actionType: ActionType,
     val rating: ActionRating,
 )

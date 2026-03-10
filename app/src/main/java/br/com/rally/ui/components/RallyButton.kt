@@ -1,15 +1,14 @@
 package br.com.rally.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -53,8 +52,7 @@ fun RallyButton(
     ) {
         Row(
             modifier = Modifier
-                .height(height)
-                .width(IntrinsicSize.Min),
+                .height(height).padding(horizontal = 12.dp),
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -62,7 +60,7 @@ fun RallyButton(
                 Icon(painter = painterResource(it.resId), contentDescription = null)
                 Spacer(Modifier.width(6.dp))
             }
-            Text(
+            RallyText(
                 text = label,
                 fontWeight = FontWeight.Medium,
                 fontSize = fontSize
@@ -79,14 +77,14 @@ enum class RallyButtonVariant(
 ) {
     DEFAULT(
         color = { RallyColors.primary },
-        contentColor = { RallyColors.onPrimary },
+        contentColor = { RallyColors.contentHighOnPrimary },
         disabledColor = { RallyColors.primary.copy(0.2f) },
-        disabledContentColor = { RallyColors.onPrimary },
+        disabledContentColor = { RallyColors.contentHighOnPrimary },
     ),
     NEUTRAL_SUBTLE(
         color = { RallyColors.backgroundSurface },
-        contentColor = { RallyColors.onBackgroundSurface },
+        contentColor = { RallyColors.contentHigh },
         disabledColor = { RallyColors.backgroundSurface.copy(alpha = 0.05f) },
-        disabledContentColor = { RallyColors.onBackgroundSurface.copy(alpha = 0.5f) },
+        disabledContentColor = { RallyColors.contentHigh.copy(alpha = 0.5f) },
     )
 }

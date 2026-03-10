@@ -47,7 +47,7 @@ class MainActivity : ComponentActivity() {
                         val matchViewModel by viewModels<MatchViewModel>()
                         val state by matchViewModel.uiState.collectAsStateWithLifecycle()
 
-                        MatchScreen(
+                        MatchScreen.Content(
                             state = state,
                             onClickHomeTeam = matchViewModel::updateHomeScore,
                             onClickAwayTeam = matchViewModel::updateAwayScore,

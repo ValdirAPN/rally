@@ -1,7 +1,7 @@
 package br.com.rally.presentation.match
 
 import androidx.lifecycle.ViewModel
-import br.com.rally.domain.model.Action
+import br.com.rally.domain.model.ActionType
 import br.com.rally.domain.model.ActionRating
 import br.com.rally.domain.model.Match
 import br.com.rally.domain.model.MatchAction
@@ -26,12 +26,12 @@ data class MatchUiState(
     val inCourtPlayers: List<Player> = emptyList(),
     val players: List<Player> = emptyList(),
     val selectedPlayer: Player? = null,
-    val selectedAction: Action? = null,
+    val selectedActionType: ActionType? = null,
     val selectedRating: ActionRating? = null,
     val actions: List<MatchAction> = emptyList()
 ) {
     fun isRegisterButtonEnabled(): Boolean =
-        selectedPlayer != null && selectedAction != null && selectedRating != null
+        selectedPlayer != null && selectedActionType != null && selectedRating != null
 }
 
 @OptIn(ExperimentalUuidApi::class)
@@ -45,28 +45,28 @@ class MatchViewModel : ViewModel() {
                 id = Uuid.random().toHexString(),
                 player = PLAYERS[1],
                 matchId = "1",
-                action = Action.ATTACK,
+                actionType = ActionType.ATTACK,
                 rating = ActionRating.EXCELLENT
             ),
             MatchAction(
                 id = Uuid.random().toHexString(),
                 player = PLAYERS[0],
                 matchId = "1",
-                action = Action.BLOCK,
+                actionType = ActionType.BLOCK,
                 rating = ActionRating.GOOD
             ),
             MatchAction(
                 id = Uuid.random().toHexString(),
                 player = PLAYERS[4],
                 matchId = "1",
-                action = Action.DEFENSE,
+                actionType = ActionType.DEFENSE,
                 rating = ActionRating.EXCELLENT
             ),
             MatchAction(
                 id = Uuid.random().toHexString(),
                 player = PLAYERS[2],
                 matchId = "1",
-                action = Action.SET,
+                actionType = ActionType.SET,
                 rating = ActionRating.GOOD
             ),
         )
@@ -106,12 +106,12 @@ class MatchViewModel : ViewModel() {
         }
     }
 
-    fun setSelectedAction(action: Action) {
+    fun setSelectedAction(actionType: ActionType) {
         _uiState.update { state ->
             state.copy(
-                selectedAction = if (state.selectedAction == action) {
+                selectedActionType = if (state.selectedActionType == actionType) {
                     null
-                } else action
+                } else actionType
             )
         }
     }
@@ -128,19 +128,19 @@ class MatchViewModel : ViewModel() {
 
     fun registerAction() {
         _uiState.update { state ->
-            if (state.selectedPlayer == null || state.selectedAction == null || state.selectedRating == null) {
+            if (state.selectedPlayer == null || state.selectedActionType == null || state.selectedRating == null) {
                 return
             }
             val action = MatchAction(
                 id = Uuid.random().toHexString(),
                 player = state.selectedPlayer,
                 matchId = state.match.id,
-                action = state.selectedAction,
+                actionType = state.selectedActionType,
                 rating = state.selectedRating,
             )
             state.copy(
                 selectedPlayer = null,
-                selectedAction = null,
+                selectedActionType = null,
                 selectedRating = null,
                 actions = state.actions + action,
             )

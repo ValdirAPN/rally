@@ -8,5 +8,9 @@ enum class RallyIcon(val resId: Int) {
     SKIP_FORWARD(resId = R.drawable.skip_forward),
     SWAP(resId = R.drawable.swap),
     TIMER(resId = R.drawable.timer),
-    CHECK_CIRCLE(resId = R.drawable.check_circle)
+    CHECK_CIRCLE(resId = R.drawable.check_circle),
+    X(resId = R.drawable.x),
+    HOUSE(resId = R.drawable.house),
+    LIST(resId = R.drawable.list),
+    SHIELD(resId = R.drawable.shield)
 }
